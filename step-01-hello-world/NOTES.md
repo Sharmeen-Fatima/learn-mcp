@@ -65,3 +65,8 @@ about how this works.
 ## Summary
 The server is deployed on Cloudflare, and a new server instance is created
 on every request.
+
+## Also tested in Manus and Grok
+I also connected the same server in Manus and Grok. In both, the tools worked
+and I got the same kind of response as in Claude and ChatGPT. My experience
+with both was fine, so the server works across different MCP clients.
