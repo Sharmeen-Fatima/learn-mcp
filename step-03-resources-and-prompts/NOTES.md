@@ -1,4 +1,4 @@
-Live MCP URL — (add after deploy: https://learn-mcp-step-03.sharmeenfatima67.workers.dev/mcp)
+Live MCP URL — https://learn-mcp-step-03.sharmeenfatima67.workers.dev/mcp
 
 # Step 03 — Resources and prompts
 
@@ -97,6 +97,10 @@ Suggestions: nothing should move now. A "tag list" (which tags exist) could beco
 - `npm test`: 12 tests pass (5 from step 2, plus 7 new). The new tests cover the template, the list and read of a note resource, resource-not-found for a missing and a malformed URI, the tag filter, a rejected bad tag, and the prompt with and without a tag.
 - `npx cf build`: builds.
 - `cf dev` with curl: the listen stream received `notifications/resources/list_changed` after a create. An older-protocol client (2025-06-18) also sees `resources`, `prompts` and the template, and the server advertises `listChanged` for them.
+
+## Live verification
+
+Deployed with `npm run deploy` (`cf deploy`) as `learn-mcp-step-03`, bound to the `learn-mcp-step-03-notes` namespace. Against the live `/mcp` URL: `tools/list` shows the four tools, `resources/templates/list` shows `note://{id}`, and `prompts/list` shows `summarize_notes` with its optional `tag`. A fictional note was created, read back through `resources/read` as Markdown with its tag, and deleted. Reading it again returned the resource-not-found error.
 
 ## Deployment (run in your own terminal, in `step-03-resources-and-prompts/`)
 
