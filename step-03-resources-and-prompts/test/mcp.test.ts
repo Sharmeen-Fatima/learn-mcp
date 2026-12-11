@@ -110,7 +110,7 @@ it("keeps concurrent creates separate and lists summaries a page at a time", asy
   const pageSchema = z.object({
     result: z.object({
       structuredContent: z.object({
-        notes: z.array(z.strictObject({ id: z.uuid(), title: z.string(), createdAt: z.iso.datetime() })),
+        notes: z.array(z.strictObject({ id: z.uuid(), title: z.string(), tags: z.array(z.string()), createdAt: z.iso.datetime() })),
         nextCursor: z.string().optional(),
       }),
     }),

@@ -1,6 +1,8 @@
 import { McpServer } from "@modelcontextprotocol/server";
 import { createMcpHandler } from "agents/mcp/server";
 import { env } from "cloudflare:workers";
+import { registerNotePrompts } from "./notes-prompt";
+import { registerNoteResources } from "./notes-resources";
 import { registerNoteTools } from "./notes-tools";
 
 function createServer() {
@@ -8,11 +10,17 @@ function createServer() {
     name: "learn-mcp-step-03",
     version: "0.1.0",
   });
-  registerNoteTools(server, env.NOTES);
+  // The same notes, reachable three ways: tools (the model picks), resources (the user or app picks)
+  // and a prompt (the user picks).
+  registerNoteTools(server, env.NOTES, () => handleMcp.notify.resourcesChanged());
+  registerNoteResources(server, env.NOTES);
+  registerNotePrompts(server);
   return server;
 }
 
 // Reuse the handler. Each request gets a fresh server and transport.
+// handleMcp.notify publishes list-changed events to clients holding a subscriptions/listen stream
+// open on this same Worker instance. Other instances don't hear it (see NOTES.md).
 const handleMcp = createMcpHandler(createServer, { responseMode: "json" });
 
 export default {
