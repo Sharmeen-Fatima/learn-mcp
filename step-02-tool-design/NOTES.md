@@ -57,7 +57,7 @@ Live verification listed all four tools, created a fictional note, found it in t
 
 The bootcamp moved from Wrangler to the Cloudflare CLI (`cf` 1.0) on 2026-12-10, after this step was built. The step's prompt now says `cf kv namespaces create` and `cloudflare.config.ts` instead of the Wrangler command and `wrangler.jsonc`. This step stays on Wrangler, because it was built and deployed before the change. AGENTS.md says a later step copied from a Wrangler step is converted with `cf migrate`, so step 3 makes the switch. The tools, KV design and checklist are otherwise the same. The README also added fifteen practice questions (not graded) whose answers go below.
 
-Practice: (write your answers here yourself, without AI, before opening the answers; for example `1 B, 2 D, ...`)
+Practice: (1 B, 2 A, 3 c,4 d, 5 a, 6 b, 7 d, 8 a, 9 c, 10 D, 11 a, 12 c, 13 d, 14 c, 15 b )
 
 ## Test prompts for the screenshots
 
@@ -74,5 +74,11 @@ Save as `claude.png` (Claude choosing the right tool, prompt 3 or 4 is best) and
 ## My reflection
 
 - What I learned:
+When we connect a connector, we don't just connect it and make one
+  call. We can also use it to add (create), view and delete things, whenever we need
+  to do something with it.
 - What was hard and how I got past it:
+It wasn't very hard, because I work with these
+  things on a daily basis.
 - What I will learn next on my own:
+In shaa Allah, I will learn plugins next.
