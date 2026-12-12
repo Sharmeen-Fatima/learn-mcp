@@ -129,12 +129,21 @@ Connect `https://learn-mcp-step-03.sharmeenfatima67.workers.dev/mcp` as a new cu
 - `chatgpt.png`: ChatGPT choosing `list_notes` with the tag (prompt 2)
 - Optional: `claude-resource.png` (a note attached as a resource), `inspector-resources.png`, `inspector-prompts.png`
 
+## How clients show resources and prompts (December 2026)
+
+ChatGPT connected and used all four tools, including the `tag` filter. It did not attach a note as a resource: it said it couldn't attach one through the + menu, and it read the note with a tool instead. Asked to run the prompt, it summarized with `list_notes` and `get_note`. Claude also used the tools. It asked permission to list the connector's resources, but no screenshot shows a note attached or the prompt run from its menu. The MCP Inspector shows both working: the `note://{id}` template, reading a note as Markdown, and `summarize_notes` with a tag.
+
+Screenshots: `claude.png` (Claude summarizing through the tools), `chatgpt.png` (ChatGPT summarizing the supplier notes), `inspector-resources.png` (a note read as a resource), `inspector-prompts.png` (the prompt with a tag). More are in `Claude/` and `ChatGPT/`.
+
 ## Practice questions
 
-Practice: (write your answers here yourself, without AI, before opening the answers)
+Practice: (1 D, 2 A, 3 B, 4 C, 5 D, 6 A, 7 B, 8 C, 9 D, 10 B, 11 d, 12 B, 13 A, 14 a, 15 A)
 
 ## My reflection
 
 - What I learned:
+Notes are stored in KV storage, and we can attach a note to the chat
+  as a resource, the same way we attach a file, and use it with a prompt.
 - What was hard and how I got past it:
-- What I will learn next on my own:
+ Understanding the MCP Inspector was very hard for me.
+- What I will learn next on my own: I want to read about this in detail and understand it properly.
