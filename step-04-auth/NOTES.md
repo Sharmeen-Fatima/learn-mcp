@@ -4,7 +4,7 @@ Live MCP URL — https://learn-mcp-step-04.sharmeenfatima67.workers.dev/mcp
 
 The notes server from steps 2 and 3, now behind sign-in. Every user belongs to a company with a role (`admin` or `member`). Each user sees only their own notes, inside the company they chose when they connected. A new admin-only tool, `list_company_members`, shows the role check at work.
 
-Defence video: (add your link here: an unlisted YouTube, Loom or Google Drive link anyone can open)
+Defence video: https://youtu.be/Vge9kSt0cxk?si=IXKo_K1kvLX9g94L
 
 ## The ideas in simple words
 
@@ -93,7 +93,6 @@ Claude and ChatGPT still connect with the 2025 version of MCP (the Inspector sho
 
 ## Defence video: talking points (say them in your own words, don't read)
 
-Defence video: https://youtu.be/Vge9kSt0cxk?si=IXKo_K1kvLX9g94L
 1. **It works:** show Claude connecting, signing in, choosing your company, then creating and listing a note. Under a minute.
 2. **One tool, end to end** (`list_notes`): input schema → `requireMcpAuth` verifies the token → `tenantFromClaims` reads `sub` and `org` and looks up your role → `noteStoreFor(orgId, userId)` builds the prefix → `listSummaries` lists only that prefix → the summaries go back as text and `structuredContent`.
 3. **One tenant-isolation decision:** the KV key prefix `org:<orgId>:user:<userId>:`. The company comes from the token, never from tool input, and the test "never lets a user from another company…" proves it.
