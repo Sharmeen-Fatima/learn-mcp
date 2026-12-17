@@ -1,0 +1,5 @@
+# Local development only (npm run dev, npm run db:migrate). Copy to .dev.vars and fill in. Never commit .dev.vars.
+# Generate a value with: node -e "console.log(require('crypto').randomBytes(32).toString('base64url'))"
+BETTER_AUTH_SECRET=
+# Your Neon dev branch (step-05-dev), the pooled connection string from the Neon dashboard's Connect dialog.
+DATABASE_URL=
